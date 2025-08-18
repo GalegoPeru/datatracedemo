@@ -1,11 +1,6 @@
-spec:
-  displayName: Datatrace Demo
-  description: React + FastAPI en Databricks Apps
-  containers:
-    - name: backend
-      command: uvicorn backend.main:app --host 0.0.0.0 --port 8080
-      requirementsFile: backend/requirements.txt
-    - name: frontend
-      command: npm start
-      workingDirectory: frontend
-      packageManager: npm
+name: datatrace-demo
+services:
+  web:
+    container_image: 055784927932.dkr.ecr.us-east-1.amazonaws.com/datatrace-webapp:latest
+    ports:
+      - 8000
